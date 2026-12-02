@@ -1,58 +1,157 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Git Commit Convention
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Panduan menggunakan **Conventional Commits** agar riwayat perubahan
+proyek lebih konsisten, mudah dibaca, dan mudah ditelusuri.
 
-## About Laravel
+## 1. Format Commit
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+``` text
+<type>(<scope>): <description>
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+  Bagian          Fungsi                          Contoh
+  --------------- ------------------------------- ---------------------
+  `type`          Jenis perubahan                 `feat`, `fix`
+  `scope`         Bagian yang diubah (opsional)   `auth`, `dashboard`
+  `description`   Ringkasan perubahan             `add login page`
 
-## Contributing
+**Panduan penulisan:** - Gunakan huruf kecil. - Tulis deskripsi singkat
+dan jelas. - Gunakan kalimat perintah, misalnya `add`, `fix`, atau
+`update`. - Hindari titik di akhir deskripsi. - Gunakan satu tujuan
+utama untuk setiap commit. - Bahasa Inggris disarankan agar konsisten,
+terutama untuk proyek tim.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 2. Jenis Commit
 
-## Code of Conduct
+  -----------------------------------------------------------------------------------------------
+  Type                    Kegunaan                Contoh
+  ----------------------- ----------------------- -----------------------------------------------
+  `feat`                  Menambahkan fitur baru  `feat(activity): add activity creation form`
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+  `fix`                   Memperbaiki bug         `fix(auth): resolve login validation error`
 
-## Security Vulnerabilities
+  `refactor`              Merapikan struktur kode `refactor(auth): simplify login controller`
+                          tanpa mengubah perilaku 
+                          aplikasi                
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+  `style`                 Perubahan tampilan atau `style(dashboard): improve sidebar spacing`
+                          format kode tanpa       
+                          mengubah logika         
 
-## License
+  `docs`                  Menambah atau           `docs(readme): add Docker setup instructions`
+                          memperbarui dokumentasi 
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+  `test`                  Menambah atau           `test(auth): add login feature tests`
+                          memperbaiki pengujian   
+
+  `chore`                 Pemeliharaan proyek,    `chore(deps): update Laravel dependencies`
+                          dependency, atau tugas  
+                          rutin                   
+
+  `perf`                  Mengoptimalkan performa `perf(dashboard): optimize activity query`
+
+  `build`                 Perubahan sistem build  `build(docker): add MySQL and phpMyAdmin`
+                          atau konfigurasi build  
+
+  `ci`                    Perubahan konfigurasi   `ci(actions): add test workflow`
+                          CI/CD                   
+
+  `revert`                Membatalkan commit      `revert: revert add login page`
+                          sebelumnya              
+  -----------------------------------------------------------------------------------------------
+
+## 3. Contoh untuk Aplikasi Pencatatan Aktivitas
+
+``` bash
+git commit -m "feat(activity): add activity creation form"
+git commit -m "feat(activity): add image evidence upload"
+git commit -m "feat(activity): add activity category filter"
+git commit -m "fix(activity): resolve duration calculation error"
+git commit -m "fix(auth): prevent unauthorized dashboard access"
+git commit -m "style(dashboard): improve sidebar layout"
+git commit -m "refactor(activity): extract validation logic"
+git commit -m "docs(readme): update installation guide"
+```
+
+## 4. Commit dengan Deskripsi Tambahan
+
+Untuk perubahan yang cukup besar atau membutuhkan penjelasan, gunakan
+body setelah baris ringkasan.
+
+``` text
+feat(activity): add activity tracking
+
+- Add activity category selection
+- Add duration input
+- Support optional image evidence upload
+- Add activity validation
+```
+
+Baris pertama merupakan ringkasan perubahan. Bagian body menjelaskan
+detail yang relevan.
+
+## 5. Jika Satu Perubahan Mencakup Beberapa Jenis
+
+Usahakan satu commit memiliki satu tujuan utama. Jika fitur upload
+gambar juga membutuhkan validasi, perubahan yang saling terkait dapat
+berada dalam satu commit:
+
+``` text
+feat(activity): add image evidence upload
+```
+
+Jika perbaikan validasi merupakan bug terpisah, pisahkan menjadi commit
+lain:
+
+``` text
+fix(activity): validate image file size
+```
+
+## 6. Contoh Scope
+
+Scope menunjukkan bagian proyek yang terdampak. Scope bersifat opsional.
+
+``` text
+feat(auth): add login page
+feat(activity): add activity category
+fix(dashboard): resolve sidebar overflow
+docs(readme): update installation steps
+```
+
+Gunakan scope yang konsisten di seluruh proyek, misalnya `auth`,
+`activity`, `dashboard`, `profile`, atau `api`.
+
+## 7. Hal yang Sebaiknya Dihindari
+
+Hindari pesan yang terlalu umum karena tidak menjelaskan perubahan:
+
+``` text
+update
+fix bug
+final
+perbaikan
+update terbaru
+```
+
+Lebih baik tulis pesan yang spesifik:
+
+``` text
+fix(activity): correct duration calculation
+```
+
+## 8. Ringkasan
+
+Untuk memulai, gunakan jenis commit yang paling sering dibutuhkan:
+
+-   `feat` --- fitur baru
+-   `fix` --- perbaikan bug
+-   `style` --- perubahan tampilan atau format
+-   `refactor` --- perapian struktur kode
+-   `docs` --- dokumentasi
+-   `test` --- pengujian
+-   `chore` --- pemeliharaan proyek
+
+**Checklist sebelum commit:** - \[ \] Perubahan sudah diuji sesuai
+kebutuhan. - \[ \] Commit hanya mencakup satu tujuan utama. - \[ \]
+Pesan commit menjelaskan perubahan dengan jelas. - \[ \] Tidak ada file
+atau perubahan yang tidak sengaja ikut ter-commit.
