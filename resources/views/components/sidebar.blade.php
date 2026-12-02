@@ -4,11 +4,13 @@
             'title' => 'Dashboard',
             'icon'  => 'Icon/dashboardIcon.png',
             'url'   => route('dashboard'),
+            'route' => 'dashboard',
         ],
         [
             'title' => 'Daily Note',
             'icon'  => 'Icon/addnoteIcon.png',
-            'url'   => '#',
+            'url'   => route('daily-note'),
+            'route' => 'daily-note',
         ]
     ];
 @endphp
@@ -16,7 +18,11 @@
 <aside class="group flex w-16 flex-col bg-white p-3 shadow-lg transition-all duration-300 hover:w-56">
     <nav class="flex flex-col gap-2 mt-3">
         @foreach ($menus as $menu)
-            <a href="{{ $menu['url'] }}" class="flex items-center gap-3 rounded-lg p-2 hover:bg-slate-100 transition-colors">
+            @php
+                $isActive = request()->routeIs($menu['route']);
+            @endphp
+            <a href="{{ $menu['url'] }}"
+               class="flex items-center gap-3 rounded-lg p-2 transition-colors {{ $isActive ? 'bg-blue-50 text-blue-600 font-semibold border-b-2 border-blue-600' : 'text-slate-700 hover:bg-slate-100' }}">
                 <img src="{{ asset($menu['icon']) }}" alt="{{ $menu['title'] }}" class="w-8 shrink-0">
                 <span class="whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity duration-200">
                     {{ $menu['title'] }}

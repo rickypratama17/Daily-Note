@@ -2,39 +2,54 @@
 
 namespace App\Http\Controllers;
 
-use Auth;
+use App\Models\User;
 use Illuminate\Http\Request;
-use Laravel\Pail\ValueObjects\Origin\Console;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rules\Password;
 
 class AuthController extends Controller
 {
-    public function Login(Request $request){
-        $credential = $request->validate([
+    public function Login(Request $request)
+    {
+        $credentials = $request->validate([
             'email' => ['required', 'email'],
             'password' => ['required'],
         ]);
 
-        if (Auth::attempt($credential)) {
+        if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
             return redirect()->intended('/dashboard');
         }
 
         return back()->withErrors([
-            'email' => 'Email atau password salah'
+            'email' => 'Email atau password salah',
         ])->onlyInput('email');
     }
 
-    public function Logout(Request $request){
+    public function Register(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+            'password' => ['required', 'confirmed', Password::min(8)],
+        ]);
+
+        $user = User::create($validated);
+
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return redirect()->intended('/dashboard');
+    }
+
+    public function Logout(Request $request)
+    {
         Auth::logout();
 
-        // Menghapus session lama
         $request->session()->invalidate();
-
-        // Membuat token CSRF baru
         $request->session()->regenerateToken();
 
-        // Redirect kembali ke halaman login
         return redirect()->route('login');
     }
 }

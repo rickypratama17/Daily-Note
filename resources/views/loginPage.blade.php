@@ -34,15 +34,20 @@
                     required 
                 />
                 
-                <Button type="submit" class=" w-full h-11 bg-[#2563EB] rounded-lg text-white text-sm font-medium hover:bg-blue-700 transition-colors">
-                    Login
-                </Button>
+                <x-button type="submit" value="Login" variant="primary" />
             </form>
             @if ($errors->any())
-                <div class="mb-4 p-3 bg-red-100 border border-red-300 text-red-700 text-sm rounded-lg">
+                <div class="mt-4 p-3 bg-red-100 border border-red-300 text-red-700 text-sm rounded-lg">
                     {{ $errors->first() }}
                 </div>
             @endif
+
+            <div class="text-center text-sm text-slate-500 mt-5">
+                Belum punya akun?
+                <a href="{{ route('register') }}" class="text-blue-600 font-medium hover:underline">
+                    Register
+                </a>
+            </div>
         </div>
     </div>
 </body>
